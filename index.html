@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAZA TV Premium - Minimalist Cinematic Experience</title>
+    <style>
+        /* ==========================================================================
+           GLOBAL REFINED THEME & VARIABLES (SOFT GRAY & CREAM WHITE) - LOCKED
+           ========================================================================== */
+        :root {
+            --bg-primary: #f4f3ef;       /* Warm, dusty soft cream white */
+            --bg-secondary: #eae8e1;     /* Soft cinematic light beige / cream */
+            --bg-card: #ffffff;          /* Pure white card contrast */
+            --accent-gray: #6e7278;      /* Metallic premium soft gray */
+            --accent-charcoal: #2c2e31;  /* Light charcoal for high priority elements */
+            --text-main: #22252a;        /* Deep soft charcoal for readable text */
+            --text-muted: #787d85;       /* Muted gray for descriptions/subtexts */
+            --glass-bg: rgba(234, 232, 225, 0.85);
+            --glass-border: rgba(110, 114, 120, 0.15);
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Soft Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gray);
+        }
+
+        /* ==========================================================================
+           REFINED NAVBAR - VISUALLY LOCKED
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: linear-gradient(to bottom, rgba(244,243,239,0.95) 0%, rgba(244,243,239,0.8) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-logo span {
+            color: var(--accent-gray);
+        }
+
+        .nav-right-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links .active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gray);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links .active::after {
+            width: 100%;
+        }
+
+        .search-box-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .nav-search-input {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            padding: 8px 36px 8px 36px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-smooth);
+            width: 180px;
+            cursor: pointer;
+        }
+
+        .nav-search-input:focus {
+            width: 260px;
+            border-color: var(--accent-gray);
+            background: var(--bg-card);
+        }
+
+        .search-icon-svg {
+            position: absolute;
+            left: 12px;
+            pointer-events: none;
+            fill: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .search-action-btn {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-action-svg {
+            fill: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .search-action-btn:hover .search-action-svg {
+            fill: var(--text-main);
+        }
+
+        /* ==========================================================================
+           CINEMATIC HERO SECTION - LOCKED
+           ========================================================================== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+            background: linear-gradient(to right, rgba(244, 243, 239, 1) 35%, rgba(244, 243, 239, 0.7) 65%, rgba(244, 243, 239, 0.2) 100%), 
+                        url('https://lh3.googleusercontent.com/d/1mbh2ZWu6uO9MOCNfqck7fQP9diBtGi2-') no-repeat center center/cover;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            margin-top: 60px;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            background: var(--accent-charcoal);
+            color: #ffffff;
+            padding: 3px 10px;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-outline {
+            border: 1px solid var(--accent-gray);
+            color: var(--text-main);
+            padding: 2px 8px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .hero-title-img {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .btn-play {
+            background: var(--accent-gray);
+            color: #ffffff;
+            border: none;
+            padding: 16px 32px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(110, 114, 120, 0.2);
+        }
+
+        .btn-play:hover {
+            background: var(--accent-charcoal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 46, 49, 0.3);
+        }
+
+        /* ==========================================================================
+           STREAMING SHELVES & DYNAMIC FILTER BAR - LOCKED ARCHITECTURE
+           ========================================================================== */
+        .content-container {
+            padding: 40px 5% 100px 5%;
+            background: linear-gradient(to bottom, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .category-filter-strip {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 5px 2px 25px 2px;
+        }
+
+        .category-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition-smooth);
+        }
+
+        .category-pill:hover, .category-pill.active {
+            background: var(--accent-gray);
+            color: white;
+            border-color: var(--accent-gray);
+        }
+
+        .shelf-block-wrapper {
+            margin-top: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .shelf-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-gray);
+            padding-left: 14px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .shelf-row {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 10px 4px 30px 4px;
+            scroll-behavior: smooth;
+        }
+
+        .empty-lookup-notice {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           ANIME CARDS - LOCKED
+           ========================================================================== */
+        .anime-card {
+            flex: 0 0 240px;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+            border: 1px solid transparent;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .anime-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gray);
+            box-shadow: 0 12px 30px rgba(110, 114, 120, 0.15);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 340px;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .anime-card:hover .card-img-container img {
+            transform: scale(1.04);
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 16px 16px 16px;
+            background: linear-gradient(to top, rgba(234, 232, 225, 0.95) 20%, rgba(234, 232, 225, 0) 100%);
+        }
+
+        .card-info {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .card-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           CRUNCHYROLL STYLE INTERNAL ANIME DETAILS PAGE PANEL - RESTORED
+           ========================================================================== */
+        .details-page-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 600;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.02);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+        }
+
+        .details-page-panel.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .details-hero-banner {
+            width: 100%;
+            height: 45vh;
+            min-height: 350px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .details-main-content {
+            max-width: 1100px;
+            margin: -80px auto 0 auto;
+            padding: 0 4% 100px 4%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .details-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+        }
+
+        .details-header-section {
+            margin-bottom: 20px;
+        }
+
+        .details-anime-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .details-episode-pane-wrapper {
+            margin-top: 20px;
+        }
+
+        .episode-row-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .ep-grid-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ep-grid-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gray);
+            box-shadow: 0 10px 20px rgba(110, 114, 120, 0.1);
+        }
+
+        .ep-card-thumb-container {
+            width: 100%;
+            height: 160px;
+            position: relative;
+            background: var(--bg-secondary);
+        }
+
+        .ep-card-thumb-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ep-card-play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 46, 49, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .ep-grid-card:hover .ep-card-play-overlay {
+            opacity: 1;
+        }
+
+        .ep-card-play-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .ep-card-body {
+            padding: 14px;
+        }
+
+        .ep-card-num {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--accent-gray);
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .ep-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           ISOLATED STANDALONE VIDEO STREAMING LAYERS
+           ========================================================================== */
+        .player-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(244, 243, 239, 0.99);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 25px;
+            right: 35px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1010;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .modal-close:hover {
+            background: var(--accent-charcoal);
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .modal-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 20px;
+        }
+
+        .video-player-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #111112;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--glass-border);
+        }
+
+        .video-player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+        }
+
+        /* ==========================================================================
+           CRUNCHYROLL-STYLE SEARCH OVERLAY LAYER (COMPATIBLE DESIGN)
+           ========================================================================== */
+        .search-page-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(244, 243, 239, 0.98);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 500;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(15px) scale(0.99);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto;
+            padding: 100px 6% 60px 6%;
+        }
+
+        .search-page-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .search-page-header {
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+
+        .search-mega-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-gray);
+            padding-bottom: 12px;
+        }
+
+        .search-mega-input {
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-main);
+            padding: 0 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .search-mega-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .search-panel-close {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+            color: var(--text-main);
+        }
+
+        .search-panel-close:hover {
+            background: var(--accent-charcoal);
+            color: #ffffff;
+        }
+
+        .search-dashboard-layout {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .search-meta-suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .search-suggestion-block-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-gray);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .clear-history-label {
+            font-size: 11px;
+            cursor: pointer;
+            text-transform: none;
+            letter-spacing: 0;
+            text-decoration: underline;
+        }
+
+        .search-suggestion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .suggestion-item {
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+            color: var(--text-main);
+        }
+
+        .suggestion-item:hover {
+            border-color: var(--accent-gray);
+            background: var(--bg-secondary);
+            transform: translateX(4px);
+        }
+
+        .suggestion-item-tag {
+            font-size: 11px;
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .search-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE STYLE SUITE - LOCKED
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .details-anime-title {
+                font-size: 2.2rem;
+            }
+            .search-meta-suggestions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 20px;
+                height: 65px;
+            }
+            .nav-right-container {
+                gap: 15px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .nav-search-input {
+                width: 130px;
+            }
+            .nav-search-input:focus {
+                width: 160px;
+            }
+            .hero {
+                height: 75vh;
+                padding: 0 24px;
+                background: linear-gradient(to top, rgba(244, 243, 239, 1) 25%, rgba(244, 243, 239, 0.6) 100%), 
+                            url('https://lh3.googleusercontent.com/d/1mbh2ZWu6uO9MOCNfqck7fQP9diBtGi2-') no-repeat center center/cover;
+            }
+            .hero-title-img {
+                font-size: 2.2rem;
+            }
+            .anime-card {
+                flex: 0 0 190px;
+            }
+            .card-img-container {
+                height: 270px;
+            }
+            .modal-container {
+                padding: 10px;
+            }
+            .modal-close {
+                top: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            .search-mega-input {
+                font-size: 20px;
+                padding: 0 30px;
+            }
+            .search-page-overlay {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nav-logo" onclick="navigationController('all')">KAZA TV<span>●</span></a>
+        <div class="nav-right-container">
+            <ul class="nav-links">
+                <li><a id="nav-btn-home" class="active" onclick="navigationController('all')">Home</a></li>
+                <li><a id="nav-btn-popular" onclick="navigationController('popular')">Popular</a></li>
+                <li><a id="nav-btn-categories" onclick="scrollToCategories()">Categories</a></li>
+            </ul>
+            <div class="search-box-container" onclick="openSearchPageOverlay()">
+                <svg class="search-icon-svg" width="16" height="16" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" class="nav-search-input" placeholder="Search anime or movies..." readonly>
+                <button class="search-action-btn" aria-label="Open Search Screen">
+                    <svg class="search-action-svg" width="14" height="14" viewBox="0 0 24 24"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero-banner">
+        <div class="hero-content">
+            <div class="hero-meta">
+                <span class="badge">Spotlight</span>
+                <span class="badge-outline">Hindi Dub</span>
+                <span class="badge-outline">Action</span>
+            </div>
+            <h1 class="hero-title-img" id="hero-title">Naruto Shippuden</h1>
+            <p class="hero-desc" id="hero-description-text"></p>
+            <button class="btn-play" onclick="openHeroAnime()" id="hero-play-action-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                View Series Info
+            </button>
+        </div>
+    </section>
+
+    <main class="content-container">
+        <div class="shelf-title" id="categories-anchor">Browse Categories</div>
+        <div class="category-filter-strip" id="dynamic-category-strip"></div>
+
+        <div class="shelf-block-wrapper" id="shelf-view-block">
+            <div class="shelf-title" id="shelf-dynamic-title">Trending Catalog</div>
+            <div class="shelf-row" id="trending-shelf"></div>
+        </div>
+    </main>
+
+    <div class="details-page-panel" id="anime-details-panel">
+        <button class="modal-close" onclick="closeAnimeDetailsPanel()" aria-label="Back to dashboard Catalog">✕</button>
+        <div class="details-hero-banner" id="details-banner-img"></div>
+        
+        <div class="details-main-content">
+            <div class="details-meta-grid">
+                <div class="details-header-section">
+                    <h1 class="details-anime-title" id="details-anime-title">Title</h1>
+                    <div class="modal-tags" id="details-anime-tags"></div>
+                    <p class="modal-desc" id="details-anime-desc" style="max-width: 800px; margin-bottom: 40px;"></p>
+                    
+                    <div class="details-episode-pane-wrapper" id="details-navigation-zone">
+                        <div class="shelf-title" style="border-left-color: var(--accent-charcoal);" id="details-episode-title-tag">Select Streaming Episode</div>
+                        <div class="episode-row-layout" id="details-episode-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-page-overlay" id="internal-search-overlay">
+        <div class="search-page-header">
+            <div class="search-mega-input-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--text-main)"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="mega-search-field" class="search-mega-input" placeholder="Type title, acronym, alternate name, genre..." oninput="handleLiveSearchExecution(this.value)">
+                <div class="search-panel-close" onclick="closeSearchPageOverlay()">✕</div>
+            </div>
+        </div>
+
+        <div class="search-dashboard-layout">
+            <div class="search-meta-suggestions" id="search-suggestions-dashboard">
+                <div>
+                    <div class="search-suggestion-block-title">
+                        <span>Recent Searches</span>
+                        <span class="clear-history-label" onclick="clearSearchHistoryRecord()">Clear All</span>
+                    </div>
+                    <div class="search-suggestion-list" id="recent-searches-list"></div>
+                </div>
+                <div>
+                    <div class="search-suggestion-block-title">Trending Searches</div>
+                    <div class="search-suggestion-list" id="trending-searches-list"></div>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <div class="search-suggestion-block-title">Filter By Category</div>
+                    <div class="category-filter-strip" id="search-modal-category-strip"></div>
+                </div>
+            </div>
+
+            <div id="search-results-wrapper" style="display: none;">
+                <div class="shelf-title" id="search-results-counter-title">Search Results</div>
+                <div class="search-results-grid" id="search-results-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="player-modal" id="video-modal">
+        <button class="modal-close" onclick="closePlayerModal()" aria-label="Close streaming viewport">✕</button>
+        <div class="modal-container">
+            <div class="video-player-wrapper">
+                <iframe id="main-video-player" src="" allowfullscreen allow="autoplay"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const manualAnimeDatabase = [
+            {
+                id: "naruto-shippuden",
+                title: "Naruto Shippuden",
+                shortName: "Naruto",
+                alternativeName: "Naruto Shippuden",
+                type: "Series",
+                description: "A masterful, emotionally resonant epic chronicle following Naruto Uzumaki after two and a half years of rigorous operational training. Returning to the Hidden Leaf Village with hardened maturity and fierce resolve, he confronts the dark looming threat of the Akatsuki organization while executing a deeply personal quest to save his brother-in-arms, Sasuke Uchiha, from the cyclical abyss of hatred.",
+                thumbnail: "https://lh3.googleusercontent.com/d/1mbh2ZWu6uO9MOCNfqck7fQP9diBtGi2-",
+                banner: "https://lh3.googleusercontent.com/d/1mbh2ZWu6uO9MOCNfqck7fQP9diBtGi2-",
+                language: "Hindi Dub",
+                genres: ["Action", "Adventure", "Shounen", "Supernatural"],
+                episodes: [
+                    {
+                        num: "Episode 1",
+                        title: "Homecoming",
+                        streamUrl: "https://drive.google.com/file/d/1M30e_ezWVW6IZHl28XCFkl5ujeoO2olt/preview",
+                        thumb: "https://lh3.googleusercontent.com/d/1mbh2ZWu6uO9MOCNfqck7fQP9diBtGi2-",
+                        seasonInfo: "Season 1"
+                    }
+                ]
+            },
+            {
+                id: "jujutsu-kaisen",
+                title: "Jujutsu Kaisen",
+                shortName: "JJK",
+                alternativeName: "Jujutsu Kaisen",
+                type: "Series",
+                description: "A brilliant contemporary masterpiece tracing Yuji Itadori, a high school student with exceptional physical strength, who swallows a cursed finger to save a classmate. Bound permanently to the legendary Curse known as Ryomen Sukuna, he transitions completely under the tutelage of Satoru Gojo into the highly specialized, perilous ecosystem of Jujutsu Sorcerers.",
+                thumbnail: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                banner: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                language: "English Dub",
+                genres: ["Action", "Supernatural", "Dark Fantasy", "Shounen"],
+                episodes: [
+                    {
+                        num: "Episode 11",
+                        title: "拳打 / Fist Fighting",
+                        streamUrl: "https://drive.google.com/file/d/14IaYU82mcTpilIEX1IHeyOMlfibLQXFl/preview",
+                        thumb: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                        seasonInfo: "Season 1"
+                    },
+                    {
+                        num: "Episode 12",
+                        title: "後悔 / Regret",
+                        streamUrl: "https://drive.google.com/file/d/1IjBKwH5MhkxZ-wudJ1YNkebt-dv-ZS9g/preview",
+                        thumb: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                        seasonInfo: "Season 1"
+                    },
+                    {
+                        num: "Episode 13",
+                        title: "明日 / Tomorrow",
+                        streamUrl: "https://drive.google.com/file/d/1I-9soYZ3tV5hQZaU0GbdKj6wIZCzymw8/preview",
+                        thumb: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                        seasonInfo: "Season 1"
+                    },
+                    {
+                        num: "Episode 14",
+                        title: "京都姉妹校交流会 / Kyoto Sister School Exchange Event",
+                        streamUrl: "https://drive.google.com/file/d/1-Y431QzD7Cn2bpKFj6kCWz6ZBeb8yBZe/preview",
+                        thumb: "https://lh3.googleusercontent.com/d/1W27rTxZhpKwX-QLZdMg8PTtMlcwYA_kt",
+                        seasonInfo: "Season 1"
+                    }
+                ]
+            },
+            {
+                id: "demon-slayer-mugen-train",
+                title: "Demon Slayer: Mugen Train",
+                shortName: "Mugen Train",
+                alternativeName: "Kimetsu no Yaiba: Mugen Train",
+                type: "Movie",
+                description: "A breath-taking cinematic landmark following Tanjiro Kamado, Nezuko, Zenitsu, and Inosuke as they board the mysterious Mugen Train. Assigned to assist the indomitable Flame Hashira, Kyojuro Rengoku, they must confront an exceptionally sinister, manipulative demonic threat belonging to the Twelve Kizuki within a continuous landscape of nightmare illusions.",
+                thumbnail: "https://lh3.googleusercontent.com/d/1SK1gg4ypo2mcUm114Dei0HnGBJjBPwlV",
+                banner: "https://lh3.googleusercontent.com/d/1SK1gg4ypo2mcUm114Dei0HnGBJjBPwlV",
+                language: "English Dub",
+                genres: ["Movies", "Action", "Dark Fantasy", "Adventure", "Supernatural"],
+                movieStreamUrl: "https://drive.google.com/file/d/1hMurDj6AaA61ihxZ-Jx8JgYclVjzsKn5/preview",
+                runtime: "1h 57m",
+                quality: "HD 1080p"
+            }
+        ];
+
+        // System Variables
+        let activeCategoryFilter = "all";
+        let selectedViewNavigationMode = "all"; 
+        let searchHistoryRecords = JSON.parse(localStorage.getItem('kaza_search_history')) || ["Mugen Train", "JJK", "Naruto"];
+        const presetTrendingQueries = ["Demon Slayer", "Mugen Train", "Jujutsu Kaisen", "Naruto"];
+
+        // Primary Hooks
+        const trendingShelf = document.getElementById('trending-shelf');
+        const videoModal = document.getElementById('video-modal');
+        const mainVideoPlayer = document.getElementById('main-video-player');
+        const heroDescriptionText = document.getElementById('hero-description-text');
+        const dynamicCategoryStrip = document.getElementById('dynamic-category-strip');
+        const shelfDynamicTitle = document.getElementById('shelf-dynamic-title');
+
+        // Search Interface Hooks
+        const internalSearchOverlay = document.getElementById('internal-search-overlay');
+        const megaSearchField = document.getElementById('mega-search-field');
+        const searchSuggestionsDashboard = document.getElementById('search-suggestions-dashboard');
+        const searchResultsWrapper = document.getElementById('search-results-wrapper');
+        const searchResultsGrid = document.getElementById('search-results-grid');
+        const searchResultsCounterTitle = document.getElementById('search-results-counter-title');
+
+        // Restored Detail Hub Hooks
+        const animeDetailsPanel = document.getElementById('anime-details-panel');
+        const detailsNavigationZone = document.getElementById('details-navigation-zone');
+
+        /**
+         * CRUNCHYROLL ANIME & MOVIE SPECIFIC DETAIL HUB CONTROLLER
+         */
+        function launchAnimeDetailsPanel(animeId) {
+            const anime = manualAnimeDatabase.find(a => a.id === animeId);
+            if (!anime) return;
+
+            document.getElementById('details-anime-title').innerText = anime.title;
+            document.getElementById('details-anime-desc').innerText = anime.description;
+            document.getElementById('details-banner-img').style.backgroundImage = `linear-gradient(to bottom, rgba(244, 243, 239, 0) 40%, rgba(244, 243, 239, 1) 100%), url('${anime.banner}')`;
+
+            const tagContainer = document.getElementById('details-anime-tags');
+            tagContainer.innerHTML = `<span class="badge">${anime.language}</span>`;
+            
+            if(anime.type === "Movie") {
+                tagContainer.innerHTML += `<span class="badge" style="background:var(--accent-gray);">${anime.quality}</span>`;
+                tagContainer.innerHTML += `<span class="badge-outline">${anime.runtime}</span>`;
+            }
+
+            anime.genres.forEach(genre => {
+                tagContainer.innerHTML += `<span class="badge-outline">${genre}</span>`;
+            });
+
+            // Dynamically build interactive nodes based on format archetype (Series vs Feature Movie)
+            if (anime.type === "Movie") {
+                detailsNavigationZone.innerHTML = `
+                    <div class="shelf-title" style="border-left-color: var(--accent-charcoal);">Feature Film Playback</div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn-play" onclick="launchStandalonePlayer('${anime.movieStreamUrl}')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            Watch Movie
+                        </button>
+                    </div>
+                `;
+            } else {
+                detailsNavigationZone.innerHTML = `
+                    <div class="shelf-title" style="border-left-color: var(--accent-charcoal);">Select Streaming Episode</div>
+                    <div class="episode-row-layout" id="details-episode-grid"></div>
+                `;
+                
+                const gridContainer = document.getElementById('details-episode-grid');
+                anime.episodes.forEach((ep) => {
+                    const epCard = document.createElement('div');
+                    epCard.className = 'ep-grid-card';
+                    epCard.onclick = () => launchStandalonePlayer(ep.streamUrl);
+                    epCard.innerHTML = `
+                        <div class="ep-card-thumb-container">
+                            <img src="${ep.thumb}" alt="${ep.title}">
+                            <div class="ep-card-play-overlay">
+                                <div class="ep-card-play-icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ep-card-body">
+                            <div class="ep-card-num">${ep.num} • ${ep.seasonInfo} • ${anime.language}</div>
+                            <div class="ep-card-title">${ep.title}</div>
+                        </div>
+                    `;
+                    gridContainer.appendChild(epCard);
+                });
+            }
+
+            animeDetailsPanel.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAnimeDetailsPanel() {
+            animeDetailsPanel.classList.remove('active');
+            if (!internalSearchOverlay.classList.contains('active')) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function launchStandalonePlayer(streamUrl) {
+            mainVideoPlayer.src = streamUrl;
+            videoModal.classList.add('active');
+        }
+
+        function closePlayerModal() {
+            videoModal.classList.remove('active');
+            mainVideoPlayer.src = ""; 
+        }
+
+        function openHeroAnime() {
+            launchAnimeDetailsPanel('naruto-shippuden');
+        }
+
+        /**
+         * SEARCH SYSTEM CONTROLLERS
+         */
+        function openSearchPageOverlay() {
+            internalSearchOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => megaSearchField.focus(), 200);
+            renderSearchDashboardMetadata();
+        }
+
+        function closeSearchPageOverlay() {
+            internalSearchOverlay.classList.remove('active');
+            if(!videoModal.classList.contains('active') && !animeDetailsPanel.classList.contains('active')) {
+                document.body.style.overflow = 'auto';
+            }
+            megaSearchField.value = "";
+            searchResultsWrapper.style.display = "none";
+            searchSuggestionsDashboard.style.display = "grid";
+        }
+
+        function renderSearchDashboardMetadata() {
+            const historyContainer = document.getElementById('recent-searches-list');
+            historyContainer.innerHTML = "";
+            searchHistoryRecords.forEach(query => {
+                const item = document.createElement('div');
+                item.className = "suggestion-item";
+                item.innerHTML = `<span>${query}</span><span class="suggestion-item-tag">History</span>`;
+                item.onclick = () => fillSearchDashboardQuery(query);
+                historyContainer.appendChild(item);
+            });
+
+            const trendingContainer = document.getElementById('trending-searches-list');
+            trendingContainer.innerHTML = "";
+            presetTrendingQueries.forEach(query => {
+                const item = document.createElement('div');
+                item.className = "suggestion-item";
+                item.innerHTML = `<span>${query}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="var(--text-muted)"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>`;
+                item.onclick = () => fillSearchDashboardQuery(query);
+                trendingContainer.appendChild(item);
+            });
+
+            const genreSet = new Set();
+            manualAnimeDatabase.forEach(item => item.genres.forEach(g => genreSet.add(g)));
+            const innerCategoryStrip = document.getElementById('search-modal-category-strip');
+            innerCategoryStrip.innerHTML = "";
+
+            genreSet.forEach(genre => {
+                const pill = document.createElement('div');
+                pill.className = "category-pill";
+                pill.innerText = genre;
+                pill.onclick = () => fillSearchDashboardQuery(genre);
+                innerCategoryStrip.appendChild(pill);
+            });
+        }
+
+        function fillSearchDashboardQuery(tokenString) {
+            megaSearchField.value = tokenString;
+            handleLiveSearchExecution(tokenString);
+        }
+
+        function clearSearchHistoryRecord() {
+            searchHistoryRecords = [];
+            localStorage.setItem('kaza_search_history', JSON.stringify([]));
+            renderSearchDashboardMetadata();
+        }
+
+        function handleLiveSearchExecution(rawVal) {
+            const token = rawVal.trim().toLowerCase();
+
+            if(token.length === 0) {
+                searchResultsWrapper.style.display = "none";
+                searchSuggestionsDashboard.style.display = "grid";
+                return;
+            }
+
+            if (!searchHistoryRecords.includes(rawVal) && rawVal.length > 2 && !searchHistoryRecords.map(s=>s.toLowerCase()).includes(token)) {
+                searchHistoryRecords.unshift(rawVal);
+                if(searchHistoryRecords.length > 5) searchHistoryRecords.pop();
+                localStorage.setItem('kaza_search_history', JSON.stringify(searchHistoryRecords));
+            }
+
+            searchSuggestionsDashboard.style.display = "none";
+            searchResultsWrapper.style.display = "block";
+
+            const filteredSet = manualAnimeDatabase.filter(anime => {
+                const title = anime.title.toLowerCase();
+                const shortName = anime.shortName ? anime.shortName.toLowerCase() : "";
+                const altName = anime.alternativeName ? anime.alternativeName.toLowerCase() : "";
+                const genres = anime.genres.map(g => g.toLowerCase());
+                const desc = anime.description.toLowerCase();
+                
+                return title.includes(token) || shortName.includes(token) || altName.includes(token) || genres.some(g => g.includes(token)) || desc.includes(token);
+            });
+
+            renderSearchOverlayGridCards(filteredSet, rawVal);
+        }
+
+        function renderSearchOverlayGridCards(dataSet, token) {
+            searchResultsGrid.innerHTML = "";
+            searchResultsCounterTitle.innerText = `Showing ${dataSet.length} results matching "${token}"`;
+
+            if(dataSet.length === 0) {
+                searchResultsGrid.innerHTML = `<div class="empty-lookup-notice" style="grid-column: 1/-1;">No premium uploaded titles match your search entry.</div>`;
+                return;
+            }
+
+            dataSet.forEach(anime => {
+                const card = document.createElement('div');
+                card.className = 'anime-card';
+                card.onclick = () => {
+                    closeSearchPageOverlay();
+                    launchAnimeDetailsPanel(anime.id);
+                };
+                
+                const formatLabel = anime.type === "Movie" ? "Feature Movie" : `${anime.episodes.length} Ep`;
+                card.innerHTML = `
+                    <div class="card-img-container">
+                        <img src="${anime.thumbnail}" alt="${anime.title}">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">${anime.title}</div>
+                        <div class="card-subtext">
+                            <span>${anime.language}</span>
+                            <span style="color:var(--accent-gray); font-weight:700;">${formatLabel}</span>
+                        </div>
+                    </div>
+                `;
+                searchResultsGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * CORE SHELF VIEW GENERATORS
+         */
+        function renderDynamicCategorySystem() {
+            const genreSet = new Set();
+            manualAnimeDatabase.forEach(item => {
+                if (item.genres && Array.isArray(item.genres)) {
+                    item.genres.forEach(genre => genreSet.add(genre));
+                }
+            });
+
+            dynamicCategoryStrip.innerHTML = "";
+            
+            const globalPill = document.createElement('div');
+            globalPill.className = `category-pill ${activeCategoryFilter === 'all' ? 'active' : ''}`;
+            globalPill.innerText = "All Catalog";
+            globalPill.onclick = () => filterCategoryActionDispatch('all', true);
+            dynamicCategoryStrip.appendChild(globalPill);
+
+            genreSet.forEach(genre => {
+                const pill = document.createElement('div');
+                pill.className = `category-pill ${activeCategoryFilter === genre ? 'active' : ''}`;
+                pill.innerText = genre;
+                pill.onclick = () => filterCategoryActionDispatch(genre, true);
+                dynamicCategoryStrip.appendChild(pill);
+            });
+        }
+
+        function computeFilteredCatalogView() {
+            let workingDataSet = [...manualAnimeDatabase];
+
+            if (selectedViewNavigationMode === "popular") {
+                shelfDynamicTitle.innerText = "Most Popular Media";
+            } else {
+                shelfDynamicTitle.innerText = activeCategoryFilter === "all" ? "Trending Catalog" : `Browsing Category: ${activeCategoryFilter}`;
+            }
+
+            if (activeCategoryFilter !== "all") {
+                workingDataSet = workingDataSet.filter(anime => anime.genres && anime.genres.includes(activeCategoryFilter));
+            }
+
+            renderShelfContainerUI(workingDataSet);
+        }
+
+        function renderShelfContainerUI(computedDataSet) {
+            trendingShelf.innerHTML = "";
+            if (computedDataSet.length === 0) {
+                trendingShelf.innerHTML = `<div class="empty-lookup-notice">No premium uploaded entries match the selected categories.</div>`;
+                return;
+            }
+
+            computedDataSet.forEach(anime => {
+                const card = document.createElement('div');
+                card.className = 'anime-card';
+                card.onclick = () => launchAnimeDetailsPanel(anime.id);
+                
+                const formatLabel = anime.type === "Movie" ? "Feature Movie" : `${anime.episodes.length} Ep`;
+                card.innerHTML = `
+                    <div class="card-img-container">
+                        <img src="${anime.thumbnail}" alt="${anime.title}">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">${anime.title}</div>
+                        <div class="card-subtext">
+                            <span>${anime.language}</span>
+                            <span style="color:var(--accent-gray); font-weight:700;">${formatLabel}</span>
+                        </div>
+                    </div>
+                `;
+                trendingShelf.appendChild(card);
+            });
+        }
+
+        function filterCategoryActionDispatch(categoryKey, shouldScroll = false) {
+            activeCategoryFilter = categoryKey;
+            const pills = dynamicCategoryStrip.querySelectorAll('.category-pill');
+            pills.forEach(pill => {
+                if (pill.innerText === categoryKey || (categoryKey === 'all' && pill.innerText === 'All Catalog')) {
+                    pill.classList.add('active');
+                } else {
+                    pill.classList.remove('active');
+                }
+            });
+
+            computeFilteredCatalogView();
+            
+            if (shouldScroll) {
+                const viewSection = document.getElementById('shelf-view-block');
+                if (viewSection) {
+                    viewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function navigationController(modeKey) {
+            selectedViewNavigationMode = modeKey;
+            const navHome = document.getElementById('nav-btn-home');
+            const navPopular = document.getElementById('nav-btn-popular');
+
+            if (modeKey === 'all') {
+                if (navHome) navHome.classList.add('active');
+                if (navPopular) navPopular.classList.remove('active');
+                activeCategoryFilter = "all"; 
+                renderDynamicCategorySystem(); 
+            } else if (modeKey === 'popular') {
+                if (navHome) navHome.classList.remove('active');
+                if (navPopular) navPopular.classList.add('active');
+            }
+
+            computeFilteredCatalogView();
+            const viewSection = document.getElementById('shelf-view-block');
+            if (viewSection) {
+                viewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollToCategories() {
+            const anchor = document.getElementById('categories-anchor');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                if (videoModal.classList.contains('active')) {
+                    closePlayerModal();
+                } else if (animeDetailsPanel.classList.contains('active')) {
+                    closeAnimeDetailsPanel();
+                } else if (internalSearchOverlay.classList.contains('active')) {
+                    closeSearchPageOverlay();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            heroDescriptionText.innerText = manualAnimeDatabase[0].description;
+            renderDynamicCategorySystem();
+            computeFilteredCatalogView();
+        });
+    </script>
+</body>
+</html>
